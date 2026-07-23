@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>陌生领域快速入门</title>
+  <style>
+    :root {
+      --ink:#17222d; --muted:#62717d; --line:#d9e1e5; --paper:#f5f7f8; --white:#fff;
+      --teal:#147d75; --coral:#d9604d; --gold:#ad7716; --blue:#356fae;
+      --violet:#7656a8; --green:#4f8247; --rose:#b05279; --steel:#477b88;
+      --shadow:0 8px 22px rgba(26,42,54,.08);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;letter-spacing:0}
+    button,a{font:inherit;color:inherit} button{cursor:pointer}.shell{min-height:100vh;display:grid;grid-template-columns:248px minmax(0,1fr)}
+    aside{position:sticky;top:0;height:100vh;overflow:auto;padding:24px 18px;background:#edf1f2;border-right:1px solid var(--line)}
+    .brand{display:flex;gap:11px;align-items:center;margin-bottom:24px}.mark{width:40px;height:40px;display:grid;place-items:center;border-radius:7px;background:var(--ink);color:#fff;font-weight:900}.brand b{display:block;font-size:15px}.brand span{font-size:12px;color:var(--muted)}
+    .side-label{margin:20px 8px 8px;color:var(--muted);font-size:12px;font-weight:800}.nav{display:grid;gap:6px}.nav button{width:100%;display:grid;grid-template-columns:26px minmax(0,1fr);gap:9px;align-items:center;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:transparent;text-align:left}.nav button:hover,.nav button.active{background:#fff;border-color:var(--line)}
+    .num{width:25px;height:25px;display:grid;place-items:center;border-radius:5px;color:#fff;background:var(--accent);font-size:12px;font-weight:900}.nav-name{font-size:13px;font-weight:750;line-height:1.35}
+    .profile{margin-top:22px;padding:14px;border:1px solid #cad4d9;border-radius:6px;background:rgba(255,255,255,.58)}.profile b{font-size:13px}.profile dl{margin:9px 0 0}.profile dt{margin-top:7px;color:var(--muted);font-size:10px}.profile dd{margin:2px 0 0;font-size:12px;line-height:1.45}
+    main{min-width:0}.topbar{position:sticky;z-index:20;top:0;min-height:66px;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:10px clamp(18px,4vw,54px);border-bottom:1px solid var(--line);background:rgba(255,255,255,.95)}.topbar b{display:block;font-size:14px}.topbar span{font-size:11px;color:var(--muted)}
+    .tabs{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:7px;background:var(--paper)}.tabs button{min-width:92px;padding:8px 12px;border:0;border-radius:5px;background:transparent;font-size:13px;font-weight:800}.tabs button.active{background:var(--ink);color:#fff}
+    .content{width:min(1460px,calc(100% - 40px));margin:auto;padding:30px 0 72px}.hero{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.6fr);gap:26px;align-items:end;padding-bottom:24px;border-bottom:1px solid var(--line)}.eyebrow{margin:0 0 8px;color:var(--teal);font-size:13px;font-weight:900}.hero h1{margin:0;font-size:clamp(28px,3vw,42px);line-height:1.16;letter-spacing:0}.lead{max-width:820px;margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.75}.why{padding:16px;border-left:4px solid var(--coral);background:#fff3f0}.why b{display:block;margin-bottom:6px;font-size:13px}.why p{margin:0;font-size:12px;line-height:1.65}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin:34px 0 18px}.section-head h2{margin:0;font-size:24px}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px;line-height:1.65}.mode-chip{flex:none;padding:7px 10px;border-radius:5px;background:#dcedea;color:#12665f;font-size:12px;font-weight:900}
+    .map{position:relative;display:block}.map:before{display:none}.mindmap-shell{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}.mindmap-toolbar{min-height:48px;display:flex;align-items:center;justify-content:flex-end;gap:7px;padding:7px 10px;border-bottom:1px solid var(--line);background:#fbfcfc}.map-control{width:34px;height:34px;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;background:#fff;color:#31404a;font-size:18px;font-weight:800}.map-control:hover{border-color:#8b9aa4;background:#f5f7f8}.map-control.fit{font-size:15px}.map-zoom{min-width:48px;color:var(--muted);font-size:11px;font-weight:800;text-align:center}.mindmap-viewport{width:100%;overflow:auto;overscroll-behavior:contain;background:#fff;scrollbar-color:#b9c4ca #edf1f2}.mindmap-stage{width:1224px;min-width:720px;margin:0 auto;transform-origin:top left}.mindmap-stage svg{display:block;width:100%;height:auto}.mm-branch,.mm-twig{fill:none;stroke-linecap:round}.mm-branch{stroke-width:8}.mm-twig{stroke-width:3}.mm-module-node,.mm-topic-node{cursor:pointer;outline:none}.mm-module-node rect,.mm-topic-node .hit{transition:filter .15s,stroke-width .15s}.mm-module-node:hover rect,.mm-module-node:focus rect{filter:brightness(.97);stroke-width:3}.mm-topic-node:hover .hit,.mm-topic-node:focus .hit{fill:#f3f6f7}.mm-topic-node text{font-size:16px;font-weight:650;fill:#26333d}.mm-module-node .label{font-size:20px;font-weight:850;fill:#26333d}.mm-module-node .badge{font-size:15px;font-weight:850;fill:#fff}.mm-center .domain{font-size:27px;font-weight:900;fill:#1d3f43}.mm-center .meta{font-size:12px;font-weight:700;fill:#557176}.dependency{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 16px;border-top:1px solid var(--line);color:#52626d;font-size:12px;font-weight:750;text-align:center}.dependency b{color:var(--teal)}.dependency .arrow{color:#9aa8b0}.module{--accent:var(--teal);position:relative;display:grid;grid-template-columns:62px minmax(0,1fr);overflow:hidden;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:7px;background:#fff;box-shadow:var(--shadow)}
+    .module-index{z-index:1;align-self:start;width:40px;height:40px;display:grid;place-items:center;margin:18px 9px;border:5px solid var(--paper);border-radius:50%;background:var(--accent);color:#fff;font-weight:900}.module-body{min-width:0;padding:20px 22px 22px 0}.module-title{display:flex;justify-content:space-between;align-items:start;gap:16px}.module h3{margin:0;font-size:20px}.summary{margin:6px 0 0;color:var(--muted);font-size:13px}.open{flex:none;padding:8px 12px;border:0;border-radius:5px;background:var(--accent);color:#fff;font-size:12px;font-weight:900}
+    .topic-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px;border:1px solid var(--line);background:var(--line);gap:1px}.topic-link{min-width:0;min-height:74px;padding:12px;border:0;background:#fff;text-align:left}.topic-link:hover{background:#f8fafb}.topic-link b{display:block;font-size:13px;line-height:1.4}.topic-link span{display:block;margin-top:5px;color:var(--muted);font-size:11px;line-height:1.5}.module-why{margin:13px 0 0;font-size:12px;line-height:1.6}.module-why b{color:var(--accent)}
+    .focus{display:none}.back{margin-bottom:18px;padding:8px 10px;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:13px;font-weight:800}.focus-head{--accent:var(--teal);display:grid;grid-template-columns:48px minmax(0,1fr);gap:17px;padding:23px;border-top:5px solid var(--accent);background:#fff;box-shadow:var(--shadow)}.focus-no{width:46px;height:46px;display:grid;place-items:center;border-radius:6px;background:var(--accent);color:#fff;font-weight:900}.focus-head h2{margin:0;font-size:27px}.focus-head p{margin:7px 0 0;color:var(--muted);line-height:1.65}
+    .deep-grid{--accent:var(--teal);position:relative;display:grid;gap:15px;margin:26px 0;padding-left:34px}.deep-grid:before{content:"";position:absolute;left:14px;top:12px;bottom:12px;width:3px;background:#d3dde0}.topic-card{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;padding:19px;border:1px solid var(--line);border-radius:7px;background:#fff;text-align:left}.topic-card:before{content:attr(data-step);position:absolute;left:-39px;top:18px;width:29px;height:29px;display:grid;place-items:center;border:4px solid var(--paper);border-radius:50%;background:var(--accent);color:#fff;font-size:11px;font-weight:900}.topic-card:hover,.topic-card.active{border-color:var(--accent);box-shadow:var(--shadow)}.topic-card h3{margin:0;font-size:18px}.topic-card p{margin:8px 0 0;color:var(--muted);font-size:12px;line-height:1.6}.topic-card strong{align-self:start;color:var(--accent);font-size:12px}
+    .detail{--accent:var(--teal);scroll-margin-top:90px;padding:27px;border-top:5px solid var(--accent);background:#fff;box-shadow:var(--shadow)}.detail h2{margin:0;font-size:25px}.definition{margin:12px 0 0;font-size:16px;line-height:1.7}.plain{margin:10px 0 0;color:var(--muted);line-height:1.75}.detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px;padding-top:21px;border-top:1px solid var(--line)}.block h3{margin:0 0 9px;font-size:14px}.block p,.block li{font-size:13px;line-height:1.7;color:#43525d}.block p{margin:0}.block ul,.block ol{margin:0;padding-left:18px}.check{margin-top:22px;padding:16px;border-left:4px solid var(--gold);background:#fff8e8}.check b{display:block;margin-bottom:5px;font-size:13px}.check p{margin:0;font-size:13px;line-height:1.65}
+    .resources{margin-top:25px}.resources h3{margin:0 0 12px;font-size:17px}.resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.resource{display:block;min-width:0;padding:14px;border:1px solid var(--line);border-radius:6px;background:#fbfcfc;text-decoration:none}.resource:hover{border-color:var(--accent)}.resource-meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:7px;color:var(--accent);font-size:10px;font-weight:900}.resource b{display:block;font-size:13px;line-height:1.45}.resource p{margin:7px 0 0;color:var(--muted);font-size:11px;line-height:1.55}
+    .exam-box{margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}.exam-box>h3{font-size:19px}.question{padding:16px;border:1px solid #d9c89e;border-radius:6px;background:#fffaf0}.question b{font-size:12px;color:#8b610f}.question p{margin:8px 0 0;white-space:pre-wrap;font-size:14px;line-height:1.75}.solution{margin-top:15px}.solution h4{margin:0 0 8px}.solution li{margin-bottom:7px;line-height:1.65}
+    .route-view{display:none}.route-list{display:grid;gap:16px;margin-top:22px}.route-step{--accent:var(--teal);display:grid;grid-template-columns:105px minmax(0,1fr) minmax(220px,.68fr);gap:22px;padding:21px;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:7px;background:#fff}.route-no b{display:block;color:var(--accent);font-size:22px}.route-no span{font-size:11px;color:var(--muted)}.route-main h3,.route-side h3{margin:0 0 8px;font-size:15px}.route-main p,.route-side p,.route-main li,.route-side li{font-size:13px;line-height:1.65}.route-main p{margin:0;color:var(--muted)}.route-main ul,.route-side ul{margin:9px 0 0;padding-left:18px}.route-side{padding-left:20px;border-left:1px solid var(--line)}
+    .notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:28px}.note{padding:17px;border:1px solid var(--line);border-radius:6px;background:#fff}.note h3{margin:0 0 8px;font-size:15px}.note ul{margin:0;padding-left:18px}.note li{margin-bottom:6px;color:var(--muted);font-size:12px;line-height:1.6}.source-note{margin-top:32px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:11px;line-height:1.65}.mobile-menu{display:none}
+    .c0{--accent:var(--teal)}.c1{--accent:var(--coral)}.c2{--accent:var(--gold)}.c3{--accent:var(--blue)}.c4{--accent:var(--violet)}.c5{--accent:var(--green)}.c6{--accent:var(--rose)}.c7{--accent:var(--steel)}
+    @media(max-width:980px){.shell{grid-template-columns:210px minmax(0,1fr)}.content{width:calc(100% - 30px)}.hero{grid-template-columns:1fr}.detail-grid,.resource-grid{grid-template-columns:1fr}.route-step{grid-template-columns:100px minmax(0,1fr)}.route-side{grid-column:2;padding:13px 0 0;border-left:0;border-top:1px solid var(--line)}}
+    @media(max-width:720px){.shell{display:block}aside{position:fixed;z-index:50;left:0;top:0;width:min(86vw,310px);transform:translateX(-105%);transition:transform .2s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}.topbar{min-height:60px;padding:9px 14px}.mobile-menu{display:grid;width:38px;height:38px;place-items:center;border:1px solid var(--line);border-radius:5px;background:#fff;font-size:18px}.topbar-title{display:none}.tabs{margin-left:auto}.tabs button{min-width:76px;padding:7px 8px}.content{width:calc(100% - 24px);padding:22px 0 52px}.hero h1{font-size:29px}.section-head{display:block;margin-top:26px}.mode-chip{display:inline-block;margin-top:10px}.mindmap-viewport{max-height:620px}.mindmap-stage{min-width:900px;margin:0}.dependency{justify-content:flex-start;overflow:auto;white-space:nowrap}.module{grid-template-columns:48px minmax(0,1fr)}.module-index{width:34px;height:34px;margin:17px 5px;border-width:4px}.module-body{padding:17px 14px 18px 0}.module-title{display:block}.open{margin-top:10px}.topic-list{grid-template-columns:1fr}.topic-link{min-height:auto}.focus-head{padding:18px}.focus-head h2{font-size:23px}.deep-grid{padding-left:26px}.deep-grid:before{left:10px}.topic-card{grid-template-columns:1fr}.topic-card:before{left:-31px;width:25px;height:25px}.detail{padding:20px}.route-step{grid-template-columns:1fr;gap:12px}.route-side{grid-column:auto}.notes{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <aside id="sidebar">
+      <div class="brand"><div class="mark">知</div><div><b>陌生领域快速入门</b><span id="sideDomain"></span></div></div>
+      <div class="side-label">知识模块</div><nav class="nav" id="nav"></nav>
+      <div class="profile"><b>本次学习目标</b><dl id="profile"></dl></div>
+    </aside>
+    <main>
+      <header class="topbar"><button class="mobile-menu" id="menu" aria-label="打开导航">☰</button><div class="topbar-title"><b id="topTitle"></b><span id="topMeta"></span></div><div class="tabs"><button class="active" data-view="map">知识地图</button><button data-view="route" id="routeTab">学习顺序</button></div></header>
+      <div class="content">
+        <section id="mapView">
+          <div id="overview"><section class="hero"><div><p class="eyebrow" id="modeText"></p><h1 id="title"></h1><p class="lead" id="oneSentence"></p></div><div class="why"><b>为什么值得了解</b><p id="whyLearn"></p></div></section><div class="section-head"><div><h2>知识地图</h2><p>领域 → 一级模块 → 具体知识点</p></div><span class="mode-chip" id="modeChip"></span></div><div class="map" id="map"></div></div>
+          <section class="focus" id="focus"></section>
+        </section>
+        <section class="route-view" id="routeView"><section class="hero"><div><p class="eyebrow" id="routeEyebrow"></p><h1 id="routeTitle"></h1><p class="lead" id="routeLead"></p></div><div class="why"><b>完成标准</b><p id="routeOutcome"></p></div></section><div class="route-list" id="routeList"></div></section>
+        <div class="notes" id="notes"></div><p class="source-note">资料链接核验日期见每条资料。页面生成于 __GENERATED_ON__；涉及规则、考纲、市场或技术版本时，请以最新原始来源为准。</p>
+      </div>
+    </main>
+  </div>
+  <script>
+    const DATA=__LEARNING_DATA__;
+    const COLORS=['c0','c1','c2','c3','c4','c5','c6','c7'];
+    const MAP_COLORS=['#16877f','#de654f','#bd8114','#3d78ba','#7b5bb3','#568b4c','#b4567d','#4d8290'];
+    const MAP_TINTS=['#e5f3f1','#fbe9e5','#fff3d8','#e8f1fb','#f0eafa','#eaf3e7','#f7e9ef','#e8f1f3'];
+    const MODE={quick:'快速认知模式',project:'项目成果模式',exam:'考试证书模式'};
+    const resources=Object.fromEntries(DATA.resources.map(item=>[item.id,item]));
+    let selectedModule=null,selectedTopic=null,mapZoom=1;
+    const $=selector=>document.querySelector(selector);
+    const list=value=>(Array.isArray(value)?value:[]);
+    const xml=value=>String(value??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const htmlList=(items,ordered=false)=>`<${ordered?'ol':'ul'}>${list(items).map(item=>`<li>${item}</li>`).join('')}</${ordered?'ol':'ul'}>`;
+    function resourceCards(ids,accentClass){return `<div class="resource-grid">${list(ids).map(id=>resources[id]).filter(Boolean).map(r=>`<a class="resource ${accentClass}" href="${r.url}" target="_blank" rel="noopener"><div class="resource-meta"><span>${r.stage}</span><span>${r.time}</span></div><b>${r.title}</b><p>${r.type} · ${r.language}<br>${r.why}<br>可信度：${r.authority}</p></a>`).join('')}</div>`}
+    function init(){document.title=DATA.title;$('#sideDomain').textContent=DATA.domain;$('#topTitle').textContent=DATA.title;$('#topMeta').textContent=`${MODE[DATA.mode]} · ${DATA.profile.time_budget}`;$('#title').textContent=DATA.title;$('#oneSentence').textContent=DATA.one_sentence;$('#whyLearn').textContent=DATA.why_learn;$('#modeText').textContent='先建立快速认知，再决定是否深入';$('#modeChip').textContent=MODE[DATA.mode];$('#profile').innerHTML=[['目的',DATA.profile.purpose],['成果',DATA.profile.outcome],['基础',DATA.profile.background],['时间',DATA.profile.time_budget],['偏好',DATA.profile.preference]].map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');renderNav();renderMap();renderRoute();renderNotes()}
+    function renderNav(){$('#nav').innerHTML=DATA.modules.map((m,i)=>`<button class="${COLORS[i]} ${selectedModule===m.id?'active':''}" data-module="${m.id}"><span class="num">${i+1}</span><span class="nav-name">${m.title}</span></button>`).join('');document.querySelectorAll('[data-module]').forEach(b=>b.onclick=()=>openModule(b.dataset.module))}
+    function curvePath(x1,y1,x2,y2,color,width){
+      const direction=x2>x1?1:-1,bend=Math.max(70,Math.abs(x2-x1)*.52),c1=x1+direction*bend,c2=x2-direction*bend;
+      return `<path class="${width>4?'mm-branch':'mm-twig'}" d="M${x1},${y1} C${c1},${y1} ${c2},${y2} ${x2},${y2}" stroke="${color}"/>`
+    }
+    function renderMindmapSvg(){
+      const modules=[...DATA.modules].sort((a,b)=>(a.order||0)-(b.order||0)),W=1800,split=Math.ceil(modules.length/2);
+      const left=modules.slice(0,split),right=modules.slice(split),maxSide=Math.max(left.length,right.length,1),H=Math.max(1000,maxSide*285+150);
+      const centerX=W/2,centerY=H/2,centerW=250,centerH=94,moduleW=260,moduleH=66,topicW=330;
+      const leftModuleX=470,rightModuleX=W-leftModuleX-moduleW,leftTopicX=45,rightTopicX=W-leftTopicX-topicW;
+      const svg=[`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${xml(DATA.domain)}知识思维导图">`];
+      svg.push(`<rect width="${W}" height="${H}" fill="#fff"/>`);
+      const renderSide=(sideModules,side,offset)=>{
+        if(!sideModules.length)return;
+        const top=105,bottom=H-90,slot=(bottom-top)/sideModules.length;
+        sideModules.forEach((m,localIndex)=>{
+          const index=offset+localIndex,color=MAP_COLORS[index%MAP_COLORS.length],tint=MAP_TINTS[index%MAP_TINTS.length],cy=top+slot*(localIndex+.5);
+          const moduleX=side==='left'?leftModuleX:rightModuleX,moduleEdge=side==='left'?moduleX+moduleW:moduleX,centerEdge=side==='left'?centerX-centerW/2:centerX+centerW/2;
+          svg.push(curvePath(centerEdge,centerY,moduleEdge,cy,color,8));
+          const spacing=Math.min(62,Math.max(48,slot/Math.max(m.topics.length,1))),firstY=cy-(m.topics.length-1)*spacing/2,topicX=side==='left'?leftTopicX:rightTopicX,topicEdge=side==='left'?topicX+topicW:topicX;
+          m.topics.forEach((t,j)=>{
+            const ty=firstY+j*spacing,labelX=side==='left'?topicX+topicW-10:topicX+10,anchor=side==='left'?'end':'start';
+            svg.push(curvePath(moduleEdge,cy,topicEdge,ty,color,3));
+            svg.push(`<g class="mm-topic-node" role="button" tabindex="0" data-topic="${xml(t.id)}" data-parent="${xml(m.id)}" aria-label="${xml(t.title)}"><title>${xml(t.definition)}</title><rect class="hit" x="${topicX}" y="${ty-22}" width="${topicW}" height="44" rx="5" fill="transparent"/><circle cx="${topicEdge}" cy="${ty}" r="4.5" fill="${color}"/><line x1="${side==='left'?topicX+18:topicX}" y1="${ty+17}" x2="${side==='left'?topicX+topicW:topicX+topicW-18}" y2="${ty+17}" stroke="${color}" stroke-width="2"/><text x="${labelX}" y="${ty+7}" text-anchor="${anchor}">${xml(t.title)}</text></g>`);
+          });
+          const badgeX=side==='right'?moduleX+28:moduleX+moduleW-28,labelX=side==='right'?moduleX+56:moduleX+moduleW-56,anchor=side==='right'?'start':'end';
+          svg.push(`<g class="mm-module-node" role="button" tabindex="0" data-open="${xml(m.id)}" aria-label="${xml(m.title)}"><title>${xml(m.summary)}；为什么学：${xml(m.why)}</title><rect x="${moduleX}" y="${cy-moduleH/2}" width="${moduleW}" height="${moduleH}" rx="7" fill="${tint}" stroke="${color}" stroke-width="2"/><circle cx="${badgeX}" cy="${cy}" r="18" fill="${color}"/><text class="badge" x="${badgeX}" y="${cy+6}" text-anchor="middle">${index+1}</text><text class="label" x="${labelX}" y="${cy+7}" text-anchor="${anchor}">${xml(m.title)}</text></g>`);
+        })
+      };
+      renderSide(left,'left',0);renderSide(right,'right',split);
+      svg.push(`<g class="mm-center"><rect x="${centerX-centerW/2}" y="${centerY-centerH/2}" width="${centerW}" height="${centerH}" rx="8" fill="#e3f1f2" stroke="#2e9190" stroke-width="3"/><text class="domain" x="${centerX}" y="${centerY-3}" text-anchor="middle">${xml(DATA.domain)}</text><text class="meta" x="${centerX}" y="${centerY+27}" text-anchor="middle">${xml(MODE[DATA.mode])}</text></g>`);
+      svg.push('</svg>');
+      return {svg:svg.join(''),width:W,height:H}
+    }
+    function applyMapZoom(center=true){
+      const stage=$('#mapStage'),viewport=$('#mapViewport'),value=$('#mapZoomValue');
+      if(!stage||!viewport)return;
+      stage.style.width=`${Math.round(1800*mapZoom)}px`;
+      if(value)value.textContent=`${Math.round(mapZoom*100)}%`;
+      if(center)requestAnimationFrame(()=>{viewport.scrollLeft=Math.max(0,(stage.scrollWidth-viewport.clientWidth)/2)});
+    }
+    function fitMindmap(){
+      const viewport=$('#mapViewport');
+      if(!viewport)return;
+      const min=innerWidth<=720?.56:.48;
+      mapZoom=Math.max(min,Math.min(1.15,viewport.clientWidth/1800));
+      applyMapZoom(true)
+    }
+    function bindMindmap(){
+      document.querySelectorAll('#map [data-open]').forEach(node=>{
+        node.onclick=()=>openModule(node.dataset.open);
+        node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModule(node.dataset.open)}}
+      });
+      document.querySelectorAll('#map [data-topic]').forEach(node=>{
+        node.onclick=()=>openModule(node.dataset.parent,node.dataset.topic);
+        node.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openModule(node.dataset.parent,node.dataset.topic)}}
+      });
+      document.querySelectorAll('[data-map-action]').forEach(button=>button.onclick=()=>{
+        const action=button.dataset.mapAction;
+        if(action==='fit')fitMindmap();
+        else{mapZoom=Math.max(.4,Math.min(1.4,mapZoom+(action==='in' ? .1 : -.1)));applyMapZoom(false)}
+      })
+    }
+    function renderMap(){
+      const mindmap=renderMindmapSvg();
+      $('#map').innerHTML=`<section class="mindmap-shell"><div class="mindmap-toolbar"><button class="map-control" data-map-action="out" aria-label="缩小" title="缩小">−</button><span class="map-zoom" id="mapZoomValue"></span><button class="map-control" data-map-action="in" aria-label="放大" title="放大">＋</button><button class="map-control fit" data-map-action="fit" aria-label="适合窗口" title="适合窗口">⌂</button></div><div class="mindmap-viewport" id="mapViewport"><div class="mindmap-stage" id="mapStage" style="aspect-ratio:${mindmap.width}/${mindmap.height}">${mindmap.svg}</div></div><div class="dependency"><b>学习依赖</b><span>领域边界</span><span class="arrow">→</span><span>符号语言</span><span class="arrow">→</span><span>排盘流程</span><span class="arrow">→</span><span>解读规则</span><span class="arrow">→</span><span>证据边界</span></div></section>`;
+      bindMindmap();
+      requestAnimationFrame(fitMindmap)
+    }
+    function openModule(id,topicId){const m=DATA.modules.find(x=>x.id===id),i=DATA.modules.indexOf(m);selectedModule=id;selectedTopic=topicId||m.topics[0].id;$('#overview').style.display='none';$('#focus').style.display='block';$('#focus').innerHTML=`<button class="back" id="back">← 返回第一层</button><header class="focus-head ${COLORS[i]}"><div class="focus-no">${i+1}</div><div><h2>${m.title}</h2><p>${m.summary}。<b>为什么学：</b>${m.why}</p></div></header><div class="deep-grid ${COLORS[i]}">${m.topics.map((t,j)=>`<button class="topic-card ${t.id===selectedTopic?'active':''}" data-deep="${t.id}" data-step="${j+1}"><div><h3>${t.title}</h3><p>${t.plain_explanation}</p><p><b>深入内容：</b>${list(t.details).join('、')}</p></div><strong>查看概念卡 →</strong></button>`).join('')}</div><div id="detail"></div>`;$('#back').onclick=showOverview;document.querySelectorAll('[data-deep]').forEach(b=>b.onclick=()=>selectTopic(b.dataset.deep));renderDetail(selectedTopic);renderNav();$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+    function showOverview(){selectedModule=null;selectedTopic=null;$('#overview').style.display='block';$('#focus').style.display='none';renderNav();window.scrollTo({top:0,behavior:'smooth'})}
+    function selectTopic(id){selectedTopic=id;document.querySelectorAll('[data-deep]').forEach(b=>b.classList.toggle('active',b.dataset.deep===id));renderDetail(id);$('#detail').scrollIntoView({behavior:'smooth',block:'start'})}
+    function renderDetail(id){const m=DATA.modules.find(x=>x.topics.some(t=>t.id===id)),t=m.topics.find(x=>x.id===id),i=DATA.modules.indexOf(m);let exam='';if(DATA.mode==='exam'&&t.exam){const e=t.exam,q=e.question||{};exam=`<section class="exam-box"><h3>考试考点卡</h3><div class="detail-grid"><div class="block"><h3>核心规则</h3>${htmlList(e.core_rules)}</div><div class="block"><h3>前置知识与题型</h3>${htmlList([...list(e.prerequisites),...list(e.question_forms)])}</div><div class="block"><h3>重点、难点与重要程度</h3><p>${e.focus_and_difficulty}</p><p>${e.importance}</p></div></div><div class="question"><b>${q.kind||'题目'} ${q.source?`· ${q.source}`:''} ${q.year?`· ${q.year}`:''}</b><p>${q.text||''}</p></div><div class="solution"><h4>详细解析</h4>${htmlList(e.solution_steps,true)}<h4>常见失分原因</h4>${htmlList(e.common_errors)}<h4>复习顺序</h4><p>${e.review_order}</p></div></section>`}$('#detail').innerHTML=`<section class="detail ${COLORS[i]}"><h2>${t.title}</h2><p class="definition"><b>一句话定义：</b>${t.definition}</p><p class="plain">${t.plain_explanation}</p><div class="detail-grid"><div class="block"><h3>为什么要学</h3><p>${t.why}</p></div><div class="block"><h3>与其他知识的关系</h3>${htmlList(t.relations)}</div><div class="block"><h3>常见误解</h3>${htmlList(t.misconceptions)}</div></div><div class="check"><b>理解检查</b><p>${t.self_check}</p></div>${exam}<div class="resources"><h3>这个知识点从这里开始</h3>${resourceCards(t.resource_ids,COLORS[i])}</div></section>`}
+    function renderRoute(){if(DATA.mode==='project'){renderProjectRoute()}else if(DATA.mode==='exam'){renderExamRoute()}else{renderQuickRoute()}}
+    function setRouteHeader(kicker,title,lead,outcome,tab){$('#routeEyebrow').textContent=kicker;$('#routeTitle').textContent=title;$('#routeLead').textContent=lead;$('#routeOutcome').textContent=outcome;$('#routeTab').textContent=tab}
+    function renderQuickRoute(){setRouteHeader('30 至 60 分钟第一轮','按认知顺序看，而不是从资料清单开始','每一步都对应一个应该能回答的问题。走完后再决定是否进入第二层。','能解释领域、看懂主要关系，并知道下一步先学什么。','学习顺序');$('#routeList').innerHTML=DATA.quick_route.map((s,i)=>routeCard(i,s.title,s.goal,[`关联模块：${s.module_ids.map(id=>DATA.modules.find(m=>m.id===id)?.title).filter(Boolean).join('、')}`],[`理解检查：${s.check_question}`])).join('')}
+    function renderProjectRoute(){setRouteHeader('从最终成果倒推','每个阶段都要产生可验收成果','学习和动手交替进行，只掌握当前成果直接需要的技能。',DATA.profile.outcome,'项目路径');$('#routeList').innerHTML=DATA.project_route.map((s,i)=>routeCard(i,s.title,s.goal,[`前置：${list(s.prerequisites).join('、')}`,`技能：${list(s.skills).join('、')}`],[`任务：${list(s.tasks).join('；')}`,`产出：${list(s.deliverables).join('；')}`,`验收：${list(s.criteria).join('；')}`])).join('')}
+    function renderExamRoute(){setRouteHeader('考纲驱动的层级树','从考试范围进入模块，再进入具体考点','真题、样题或模拟题只在出处和类型明确时使用。','能按考纲定位考点，并用题目检验是否真正掌握。','考点路径');$('#routeList').innerHTML=DATA.modules.map((m,i)=>routeCard(i,m.title,m.summary,m.topics.map(t=>t.title),m.topics.map(t=>`${t.title}：${t.exam?.importance||'重要程度待核验'}`),m.id)).join('')}
+    function routeCard(i,title,goal,left,right,moduleId=''){return `<article class="route-step ${COLORS[i%COLORS.length]}"><div class="route-no"><b>${String(i+1).padStart(2,'0')}</b><span>按顺序完成</span></div><div class="route-main"><h3>${title}</h3><p>${goal}</p>${htmlList(left)}</div><div class="route-side"><h3>${DATA.mode==='project'?'任务与验收':DATA.mode==='exam'?'考点依据':'完成后回答'}</h3>${htmlList(right)}${moduleId?`<button class="open" data-route-module="${moduleId}">查看考点</button>`:''}</div></article>`}
+    function renderNotes(){const blocks=[];if(list(DATA.risk_notes).length)blocks.push(`<section class="note"><h3>风险与边界</h3>${htmlList(DATA.risk_notes)}</section>`);if(list(DATA.not_now).length)blocks.push(`<section class="note"><h3>现在不用学</h3>${htmlList(DATA.not_now)}</section>`);$('#notes').innerHTML=blocks.join('');setTimeout(()=>document.querySelectorAll('[data-route-module]').forEach(b=>b.onclick=()=>{switchView('map');openModule(b.dataset.routeModule)}),0)}
+    function switchView(view){$('#mapView').style.display=view==='map'?'block':'none';$('#routeView').style.display=view==='route'?'block':'none';document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.view===view));if(view==='route')renderNotes();$('#sidebar').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+    document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));$('#menu').onclick=()=>$('#sidebar').classList.toggle('open');document.addEventListener('click',e=>{if(innerWidth<=720&&!e.target.closest('aside')&&!e.target.closest('#menu'))$('#sidebar').classList.remove('open')});init();
+  </script>
+</body>
+</html>

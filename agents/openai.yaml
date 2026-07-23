@@ -1,0 +1,4 @@
+interface:
+  display_name: "陌生领域快速入门"
+  short_description: "帮助小白快速建立陌生领域认知、双层知识地图和可执行学习路径"
+  default_prompt: "Use $learn-a-domain to help me quickly understand a new field and build a clear learning map."
